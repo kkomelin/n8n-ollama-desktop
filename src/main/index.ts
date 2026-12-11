@@ -33,6 +33,10 @@ const PORT = 5678
 const POLL_INTERVAL = 2000
 const POLL_TIMEOUT = 180_000
 const ALLOWED_ORIGIN = `http://localhost:${PORT}`
+// Returns 200 only once the DB is connected and migrated, 503 before that.
+// The root URL is not usable for this: during DB migrations it answers 200
+// with an "n8n is starting up" placeholder page.
+const READINESS_URL = `${ALLOWED_ORIGIN}/healthz/readiness`
 
 let loaderWindow: BrowserWindow | null = null
 let modelsWindow: BrowserWindow | null = null
@@ -299,10 +303,9 @@ function waitForReady(): Promise<void> {
         return reject(new Error('Timed out waiting for n8n to start'))
       }
 
-      const req = http.get(ALLOWED_ORIGIN, (res) => {
-        const code = res.statusCode ?? 0
-        if (code === 200 || (code >= 301 && code <= 308)) {
-          sendLog(`n8n is ready (HTTP ${res.statusCode})`)
+      const req = http.get(READINESS_URL, (res) => {
+        if (res.statusCode === 200) {
+          sendLog('n8n is ready')
           resolve()
         } else {
           setTimeout(check, POLL_INTERVAL)

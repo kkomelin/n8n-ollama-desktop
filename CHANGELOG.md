@@ -32,6 +32,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- After an n8n update, the app could open on a blank "n8n is starting up. Please wait" page that never reloaded. The readiness check now waits on n8n's `/healthz/readiness` endpoint, which only reports ready once database migrations finish.
 - `pnpm check` type-checked no files, because the root `tsconfig.json` only references other configs. It now checks the main/preload and renderer projects separately.
 - Type errors in the models window that the broken check had hidden.
 - `*.tsbuildinfo` files written by the type check are now git-ignored.

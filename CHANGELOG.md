@@ -17,7 +17,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-- Upgraded Electron from 41 to 45. Electron 41 no longer receives security fixes. Electron 45 downloads its binary on first run instead of during install.
+- Upgraded Electron from 41 to 45. Electron 41 no longer receives security fixes. Electron 45 no longer downloads its binary during install, so `pnpm dev` now runs `install-electron` first. It downloads the binary only when it is missing.
 - Upgraded dev tooling: electron-vite 5 -> 6, TypeScript 6 -> 7, Biome 2.4 -> 2.6, electron-builder 26.8 -> 26.18, lefthook 2.1 -> 2.3, rimraf 6.1.3 -> 6.1.4.
 - `@types/node` now follows the Node version bundled with Electron (24.x) instead of 25.x.
 - pnpm is pinned to 12.29.0 via `packageManager` in `package.json`. CI reads it from there instead of hardcoding pnpm 10.

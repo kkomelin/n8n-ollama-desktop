@@ -7,7 +7,7 @@
     "check": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "format": "biome format --write .",
     "lint": "biome check --write .",
-    "dev": "electron-vite dev",
+    "dev": "install-electron && electron-vite dev",
     "start": "pnpm dev",
     "clean": "rimraf out dist",
     "build": "pnpm clean && electron-vite build && electron-builder --publish never",

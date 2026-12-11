@@ -12,7 +12,9 @@ const loaderEl = document.getElementById('loader') as HTMLElement
 const retryWrap = document.getElementById('retry-wrap') as HTMLElement
 const retryBtn = document.getElementById('retry-btn') as HTMLButtonElement
 const closeBtn = document.getElementById('close-btn') as HTMLButtonElement
-const dockerInstallLink = document.getElementById('docker-install-link') as HTMLAnchorElement
+const dockerInstallLink = document.getElementById(
+  'docker-install-link'
+) as HTMLAnchorElement
 const progressArea = document.getElementById('progress-area') as HTMLElement
 const gpuPrompt = document.getElementById('gpu-prompt') as HTMLElement
 const gpuDetectedName = document.getElementById(

@@ -6,11 +6,11 @@ This guide covers how to migrate your data from the old **n8n Ollama Desktop** a
 
 The app has been renamed. The new app uses a different user data directory and Docker Compose project name, so the old app's data will **not** be picked up automatically.
 
-| | Old app | New app |
-|---|---|---|
-| App name | n8n Ollama Desktop | LonelyNathan |
-| GitHub repo | `kkomelin/n8n-ollama-desktop` | `kkomelin/n8n-ollama-desktop` |
-| Docker project | `n8n-ollama-desktop` | `lonelynathan` |
+|                 | Old app                                                   | New app                                       |
+| --------------- | --------------------------------------------------------- | --------------------------------------------- |
+| App name        | n8n Ollama Desktop                                        | LonelyNathan                                  |
+| GitHub repo     | `kkomelin/n8n-ollama-desktop`                             | `kkomelin/n8n-ollama-desktop`                 |
+| Docker project  | `n8n-ollama-desktop`                                      | `lonelynathan`                                |
 | Container names | `n8n-ollama-desktop-n8n-1`, `n8n-ollama-desktop-ollama-1` | `lonelynathan-n8n-1`, `lonelynathan-ollama-1` |
 
 ## Before you start
@@ -21,11 +21,11 @@ Make sure the old app is installed and has been launched at least once.
 
 The app stores data in Electron's user data path:
 
-| Platform | Path |
-|---|---|
-| macOS | `~/Library/Application Support/n8n Ollama Desktop/` |
-| Linux | `~/.config/n8n-ollama-desktop/` |
-| Windows | `%APPDATA%\n8n Ollama Desktop\` |
+| Platform | Path                                                |
+| -------- | --------------------------------------------------- |
+| macOS    | `~/Library/Application Support/n8n Ollama Desktop/` |
+| Linux    | `~/.config/n8n-ollama-desktop/`                     |
+| Windows  | `%APPDATA%\n8n Ollama Desktop\`                     |
 
 Inside that directory you'll find:
 
@@ -50,15 +50,16 @@ Launch **LonelyNathan** once so it creates its data directory, then quit it imme
 
 The new data directory is:
 
-| Platform | Path |
-|---|---|
-| macOS | `~/Library/Application Support/LonelyNathan/` |
-| Linux | `~/.config/lonelynathan/` |
-| Windows | `%APPDATA%\LonelyNathan\` |
+| Platform | Path                                          |
+| -------- | --------------------------------------------- |
+| macOS    | `~/Library/Application Support/LonelyNathan/` |
+| Linux    | `~/.config/lonelynathan/`                     |
+| Windows  | `%APPDATA%\LonelyNathan\`                     |
 
 ### Step 3 — Copy data
 
 **macOS:**
+
 ```bash
 OLD="$HOME/Library/Application Support/n8n Ollama Desktop"
 NEW="$HOME/Library/Application Support/LonelyNathan"
@@ -69,6 +70,7 @@ sudo cp -r "$OLD/ollama-data" "$NEW/ollama-data"
 ```
 
 **Linux:**
+
 ```bash
 OLD="$HOME/.config/n8n-ollama-desktop"
 NEW="$HOME/.config/lonelynathan"
@@ -79,6 +81,7 @@ sudo cp -r "$OLD/ollama-data" "$NEW/ollama-data"
 ```
 
 **Windows (PowerShell):**
+
 ```powershell
 $OLD = "$env:APPDATA\n8n Ollama Desktop"
 $NEW = "$env:APPDATA\LonelyNathan"
@@ -102,6 +105,7 @@ Once you've confirmed everything works, you can uninstall **n8n Ollama Desktop**
 **macOS:** Drag **n8n Ollama Desktop.app** to the Trash, then delete `~/Library/Application Support/n8n Ollama Desktop/`.
 
 **Linux (deb):**
+
 ```bash
 sudo apt remove n8n-ollama-desktop
 rm -rf ~/.config/n8n-ollama-desktop
@@ -112,6 +116,7 @@ rm -rf ~/.config/n8n-ollama-desktop
 **Windows:** Uninstall via Settings → Apps, then delete `%APPDATA%\n8n Ollama Desktop\`.
 
 To also remove the old Docker volumes (they are separate from the app data directory):
+
 ```bash
 docker volume ls | grep n8n-ollama-desktop
 docker volume rm <volume-name>

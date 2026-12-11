@@ -23,7 +23,6 @@ LonelyNathan desktop app lets you build local AI workflows with <a href="https:/
 
 > Docker is required - see [official installation docs](https://docs.docker.com/engine/install/) for platform-specific instructions.
 
-
 ## Why Use This?
 
 - **No cloud, no subscriptions** - run n8n and local AI models entirely on your machine, free of charge

@@ -53,9 +53,11 @@ ss -tlnp | grep 11434
 ### 2. Configure the credential in n8n
 
 Create a new **Ollama** credential in n8n:
+
 - **Base URL**: `http://host.docker.internal:11434`
 
 Or if you prefer to use the **OpenAI**-compatible interface:
+
 - **Base URL**: `http://host.docker.internal:11434/v1`
 - **API Key**: `ollama` (any non-empty string)
 
@@ -65,10 +67,10 @@ Or if you prefer to use the **OpenAI**-compatible interface:
 
 Any server that implements the OpenAI API (llama.cpp server, vLLM, LocalAI, etc.) follows the same pattern:
 
-| Setting | Value |
-|---|---|
-| Base URL | `http://host.docker.internal:<port>/v1` |
-| API Key | any non-empty string if the server doesn't require auth |
+| Setting  | Value                                                   |
+| -------- | ------------------------------------------------------- |
+| Base URL | `http://host.docker.internal:<port>/v1`                 |
+| API Key  | any non-empty string if the server doesn't require auth |
 
 Make sure the server is bound to `0.0.0.0` (not `127.0.0.1`) so it is reachable from the Docker network.
 

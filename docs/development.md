@@ -36,16 +36,16 @@ The app will:
 2. Start both services via Docker Compose
 3. [first launch] Create an Ollama credential pre-configured to connect to `http://ollama:11434`
 4. [first launch] Download the `llama3.2:3b` model for LLM workflows (~2 GB download)
-3. Open n8n in an Electron window once ready
+5. Open n8n in an Electron window once ready
 
 Data is persisted in the app's user data directory:
 
-| Folder | Contents |
-|---|---|
-| `n8n-data` | n8n workflows, credentials, config |
-| `n8n-files` | Additional files for n8n |
-| `n8n-custom` | Custom n8n nodes (auto-loaded on startup) |
-| `ollama-data` | Ollama models and config |
+| Folder        | Contents                                  |
+| ------------- | ----------------------------------------- |
+| `n8n-data`    | n8n workflows, credentials, config        |
+| `n8n-files`   | Additional files for n8n                  |
+| `n8n-custom`  | Custom n8n nodes (auto-loaded on startup) |
+| `ollama-data` | Ollama models and config                  |
 
 ## Build
 

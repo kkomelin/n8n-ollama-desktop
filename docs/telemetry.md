@@ -16,14 +16,15 @@ To restore n8n's default telemetry behaviour, remove or comment out those lines 
 
 ### Locate compose.yaml
 
-| Platform | Path |
-|---|---|
-| macOS | `/Applications/LonelyNathan.app/Contents/Resources/compose.yaml` |
-| Linux (deb) | `/opt/LonelyNathan/resources/compose.yaml` |
-| Linux (AppImage) | See note below |
-| Windows | `C:\Program Files\LonelyNathan\resources\compose.yaml` |
+| Platform         | Path                                                             |
+| ---------------- | ---------------------------------------------------------------- |
+| macOS            | `/Applications/LonelyNathan.app/Contents/Resources/compose.yaml` |
+| Linux (deb)      | `/opt/LonelyNathan/resources/compose.yaml`                       |
+| Linux (AppImage) | See note below                                                   |
+| Windows          | `C:\Program Files\LonelyNathan\resources\compose.yaml`           |
 
 > **Linux AppImage:** The AppImage is a read-only filesystem. Mount it first to extract the file, or switch to the `.deb` package for easier editing.
+>
 > ```bash
 > ./LonelyNathan-*.AppImage --appimage-mount
 > ```

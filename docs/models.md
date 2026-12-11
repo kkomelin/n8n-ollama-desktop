@@ -7,6 +7,7 @@ docker exec -it lonelynathan-ollama-1 ollama pull <model-name>
 ```
 
 For example:
+
 ```bash
 docker exec -it lonelynathan-ollama-1 ollama pull llama3.2:3b
 ```

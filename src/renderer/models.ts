@@ -9,25 +9,45 @@ interface CuratedModel {
 
 const CURATED_MODELS: CuratedModel[] = [
   { name: 'llama3.2:3b', size: '~2.0 GB', desc: 'Meta, lightweight' },
-  { name: 'gemma3:4b', size: '~3.3 GB', desc: 'Google, fast & capable' },
+  // Newer small models for low-RAM machines, ordered by download size
+  {
+    name: 'bonsai-2:2b',
+    size: '~0.9 GB',
+    desc: 'Prism ML, tiny, vision & tools',
+  },
+  { name: 'lfm3:1.7b', size: '~1.1 GB', desc: 'Liquid AI, on-device agents' },
+  { name: 'qwen3.5:2b', size: '~2.7 GB', desc: 'Alibaba, vision & tools' },
+  {
+    name: 'ministral-3:3b',
+    size: '~3.0 GB',
+    desc: 'Mistral AI, edge, vision & tools',
+  },
+  {
+    name: 'qwen3.5:4b',
+    size: '~3.3 GB',
+    desc: 'Alibaba, strong small tool caller',
+  },
+  // Larger models for machines with more RAM
   {
     name: 'gemma4:e2b',
-    size: '~7.2 GB',
+    size: '~4.6 GB',
     desc: 'Google, tools & structured JSON',
   },
-  { name: 'phi4-mini', size: '~2.5 GB', desc: 'Microsoft, efficient' },
-  { name: 'mistral-nemo', size: '~7.1 GB', desc: 'Mistral AI, 128K context' },
-  { name: 'deepseek-r1:7b', size: '~4.7 GB', desc: 'Strong reasoning' },
   {
-    name: 'qwen3:4b',
-    size: '~2.5 GB',
-    desc: 'Alibaba, multilingual & reasoning',
+    name: 'qwen3.5:9b',
+    size: '~6.6 GB',
+    desc: 'Alibaba, coding, reasoning & tools',
   },
-  { name: 'qwen2.5-coder:7b', size: '~4.7 GB', desc: 'Best-in-class coding' },
+  // Embedding models for vector stores
   {
     name: 'nomic-embed-text',
     size: '~274 MB',
     desc: 'Embeddings for vector stores',
+  },
+  {
+    name: 'embeddinggemma-2:270m',
+    size: '~304 MB',
+    desc: 'Google, multilingual embeddings',
   },
 ]
 
@@ -169,12 +189,12 @@ function showConfirm(name: string): void {
 
 async function doDelete(name: string): Promise<void> {
   const result = await window.electronAPI?.ollamaDeleteModel(name)
-  if (result.error) {
+  if (result?.error) {
     console.error('Delete failed:', result.error)
     return
   }
   const data = await window.electronAPI?.ollamaListModels()
-  if (data.models) renderModels(data.models)
+  if (data?.models) renderModels(data.models)
 }
 
 async function startPull(name: string): Promise<void> {
@@ -206,7 +226,7 @@ async function onPullDone({ success }: PullDoneData): Promise<void> {
   inputEl.value = ''
 
   const data = await window.electronAPI?.ollamaListModels()
-  if (data.models) renderModels(data.models)
+  if (data?.models) renderModels(data.models)
 
   applyState('ready')
 
@@ -217,13 +237,13 @@ async function init(): Promise<void> {
   applyState('loading')
 
   const status = await window.electronAPI?.ollamaStatus()
-  if (!status.running) {
+  if (!status?.running) {
     applyState('offline')
     return
   }
 
   const data = await window.electronAPI?.ollamaListModels()
-  if (data.error) {
+  if (!data || data.error) {
     applyState('offline')
     return
   }
@@ -236,8 +256,8 @@ const cleanupProgress = window.electronAPI?.onOllamaPullProgress(onProgress)
 const cleanupDone = window.electronAPI?.onOllamaPullDone(onPullDone)
 
 window.addEventListener('unload', () => {
-  cleanupProgress()
-  cleanupDone()
+  cleanupProgress?.()
+  cleanupDone?.()
 })
 
 inputEl.addEventListener('input', () => {

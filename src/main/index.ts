@@ -1,9 +1,9 @@
-import type { MenuItemConstructorOptions } from 'electron'
-import { app, BrowserWindow, ipcMain, Menu, nativeTheme, shell } from 'electron'
 import { execSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
+import type { MenuItemConstructorOptions } from 'electron'
+import { app, BrowserWindow, ipcMain, Menu, nativeTheme, shell } from 'electron'
 import { DOCKER_PROJECT_NAME, LINKS, MESSAGES } from '../shared/config'
 
 import {
@@ -551,7 +551,9 @@ async function setupDemoWorkflow(): Promise<void> {
     // n8n emits log lines alongside the JSON array - find the array explicitly.
     const match = stdout.match(/\[[\s\S]*\]/)
     if (!match) {
-      sendLog('[setup] Could not check existing workflows, skipping demo import.')
+      sendLog(
+        '[setup] Could not check existing workflows, skipping demo import.'
+      )
       return
     }
     try {
